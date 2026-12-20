@@ -1,14 +1,16 @@
 // Game rules: trips, questions, the cat hunt puzzle, saving and the standings.
 const TRIPS = {
-  europe: [['Poland and next door',['616','276','203','804']],['The famous west',['250','724','380','826']],['Small but mighty',['756','528','372','620']],['Cold north, warm south',['578','752','246','300']],['Out east',['440','112','642','643']]],
-  asia: [['The far east',['392','410','156','496']],['India and around',['356','586','050','524']],['Southeast Asia',['764','704','360','608']],['The Middle East',['792','682','784','364']]],
+  europe: [['Poland and next door',['616','276','203','804']],['The famous west',['250','724','380','826']],['Small but mighty',['756','528','372','620']],['Cold north, warm south',['578','752','246','300']],['Out east',['440','112','642','643']],['South of Poland',['703','348','191','688']],['More of Europe',['040','056','208','352']]],
+  asia: [['The far east',['392','410','156','496']],['India and around',['356','586','050','524']],['Southeast Asia',['764','704','360','608']],['The Middle East',['792','682','784','364']],['More of Asia',['158','408','458','702']],['The Middle East in the news',['376','760','368','004']]],
   africa: [['The north',['818','504','012','788']],['The west coast',['566','288','686','384']],['The east',['404','231','834','646']],['The south',['710','072','180','450']]],
-  namerica: [['The big neighbors',['124','840','484','192']],['Central America and Jamaica',['320','188','591','388']]],
+  namerica: [['The big neighbors',['124','840','484','192']],['Central America and Jamaica',['320','188','591','388']],['Closer to home',['630','214','332','862']]],
   samerica: [['The big ones',['076','032','152','604']],['The north and middle',['170','218','068','858']]],
   oceania: [['Down under',['036','554','598','242']]],
 };
 const ORDER = ['europe','asia','africa','namerica','samerica','oceania'];
 const ALL = ORDER.flatMap(r => TRIPS[r].flatMap(t => t[1]));
+// The order used inside backup codes and saved links. Never reorder it: new places only ever go at the end. Codes of kind 1 know the first 72, codes of kind 2 all 92.
+const CODED = '616 276 203 804 250 724 380 826 756 528 372 620 578 752 246 300 440 112 642 643 392 410 156 496 356 586 050 524 764 704 360 608 792 682 784 364 818 504 012 788 566 288 686 384 404 231 834 646 710 072 180 450 124 840 484 192 320 188 591 388 076 032 152 604 170 218 068 858 036 554 598 242 703 348 191 688 040 056 208 352 158 408 458 702 376 760 368 004 630 214 332 862'.split(' ');
 const pool = r => r === 'world' ? ALL : TRIPS[r].flatMap(t => t[1]);
 let C = {}; // written content per country id
 let PLACES = {}; // for Explore: a name, capital and line for everywhere without written content
@@ -37,10 +39,10 @@ function newCup() {
 if (!S.riv) newCup();
 
 // ---------- backup code ----------
-// Everything worth keeping, packed into 78 letters. It relies on the order of ALL: only ever add countries at the end of the code, never reorder them.
+// Everything worth keeping, packed into 86 letters. It relies on the order of CODED.
 function toCode() {
-  const b = [1], put = (v, n) => { while (n--) b.push(Math.floor(v / 256**n) % 256); };
-  const bits = f => { for (let i = 0; i < ALL.length; i += 8) b.push(ALL.slice(i, i+8).reduce((s,id,k) => s + (f(id) ? 1 << k : 0), 0)); };
+  const b = [2], put = (v, n) => { while (n--) b.push(Math.floor(v / 256**n) % 256); };
+  const bits = f => { for (let i = 0; i < CODED.length; i += 8) b.push(CODED.slice(i, i+8).reduce((s,id,k) => s + (f(id) ? 1 << k : 0), 0)); };
   bits(id => S.met[id]); bits(id => S.rec[id]?.due); put(S.pts,4); put(S.my,3); put(S.cup,1); put(S.games,2); S.riv.forEach(r => { put(r.w,1); put(r.p,3); });
   b.push(b.reduce((s,v) => (s*31 + v) % 251, 7));
   return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
@@ -48,8 +50,9 @@ function toCode() {
 function fromCode(text) { // takes a bare code or a whole link ending in one; false if it isn't ours
   try {
     const raw = atob(text.trim().replace(/\s/g,'').replace(/^.*#/,'').replace(/-/g,'+').replace(/_/g,'/')), b = [...raw].map(c => c.charCodeAt(0)), sum = b.pop();
-    if (b.length !== 57 || b[0] !== 1 || sum !== b.reduce((s,v) => (s*31 + v) % 251, 7)) return false;
-    let at = 1; const get = n => { let v = 0; while (n--) v = v*256 + b[at++]; return v; }, bits = () => { const o = ALL.filter((id,i) => b[at + (i >> 3)] >> (i % 8) & 1); at += 9; return o; };
+    const wide = {1:9, 2:12}[b[0]], known = CODED.slice(0, b[0] === 1 ? 72 : 92);
+    if (!wide || b.length !== 39 + 2*wide || sum !== b.reduce((s,v) => (s*31 + v) % 251, 7)) return false;
+    let at = 1; const get = n => { let v = 0; while (n--) v = v*256 + b[at++]; return v; }, bits = () => { const o = known.filter((id,i) => b[at + (i >> 3)] >> (i % 8) & 1); at += wide; return o; };
     const n = {...fresh(), sound:S.sound}; bits().forEach(id => n.met[id] = 1); bits().forEach(id => n.rec[id] = {ok:0, miss:1, due:1});
     n.pts = get(4); n.my = get(3); n.cup = get(1); n.games = get(2); n.won = Array.from({length:n.cup}, (_,i) => i); n.riv = RIVALS.map(() => ({w:get(1), p:get(3)}));
     if (new Set(n.riv.map(r => r.w)).size !== 7 || n.riv.some(r => r.w > 6)) return false;
@@ -85,7 +88,7 @@ function pick(ids, n, skip = new Set()) {
   return out;
 }
 // ---------- questions (plain data, so a half-finished challenge can be saved) ----------
-const AFAR = ['250','528','826']; // colored specks overseas would confuse the world map
+const AFAR = ['250','528','826','702','630']; // colored specks overseas, or specks altogether, would confuse the world map
 function qMap(id, world) {
   if (AFAR.includes(id)) world = false;
   const near = pool('world').filter(q => q !== id && (world ? GEO[q].r !== GEO[id].r : GEO[q].r === GEO[id].r)).sort((a,b) => miles(id,a)-miles(id,b));
@@ -94,7 +97,7 @@ function qMap(id, world) {
   return {k:'map', id, r: world ? 'world' : GEO[id].r, o: mix([id, ...o])};
 }
 // neighbours whose photos could honestly be either one (shared mountains, lakes, street styles) are never offered as wrong answers
-const ALIKE = [['112','643','804'],['372','826'],['756','380'],['524','156'],['068','604'],['704','608','360'],['404','834','072'],['752','578','246']];
+const ALIKE = [['112','643','804'],['372','826'],['756','380','040'],['524','156'],['068','604'],['704','608','360'],['404','834','072'],['752','578','246','208','352'],['703','616'],['703','040'],['348','203','040'],['056','528','250'],['208','528'],['191','380','300'],['688','642','191','112'],['158','392','156'],['702','458'],['702','784'],['376','400','818'],['760','368','400'],['004','586'],['004','364'],['214','192','630','388'],['332','388'],['862','170'],['408','410']];
 const alike = (a, b) => ALIKE.some(g => g.includes(a) && g.includes(b));
 function others(id, n) { const ok = q => q !== id && C[q] && !alike(q, id), same = mix(ALL.filter(q => ok(q) && GEO[q].r === GEO[id].r)), far = mix(ALL.filter(q => ok(q) && GEO[q].r !== GEO[id].r)); return mix([id, ...same.slice(0,n-1), ...far].slice(0,n+1)); }
 function qPhoto(id) { const ps = C[id].photos.map((p,i) => p.quiz ? i : -1).filter(i => i >= 0); return {k:'photo', id, p:any(ps), o:others(id,2)}; }

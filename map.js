@@ -295,7 +295,10 @@ class MapView {
     if (!this.s.tap || !this.cam) return false; const L = layer(this.r), {k} = this.cam, ok = Object.keys(this.s.paint).filter(id => !this.s.only || this.s.only.includes(id)), hit = id => { this.s.tap(id); return true; };
     const h = this.hit && this.hit.find(b => ok.includes(b.id) && Math.abs(b.x-x) < b.w/2 && Math.abs(b.y-y) < b.h/2); if (h) return hit(h.id);
     this.g.setTransform(1,0,0,1,0,0); const X = (x-this.cam.x)/k, Y = (y-this.cam.y)/k;
-    for (const id of ok) { const i = L.items.find(q => q.id === id); if (i && this.g.isPointInPath(i.p, X, Y)) return hit(id); }
+    const span = id => { const b = L.pts[id].b; return Math.max(b[2]-b[0], b[3]-b[1])*k; }, in_ = ok.find(id => { const i = L.items.find(q => q.id === id); return i && this.g.isPointInPath(i.p, X, Y); });
+    // inside the ring of a speck like Singapore the speck wins over the big neighbour around it
+    if ((!in_ || span(in_) >= 46) && !this.s.noRing) { const d = id => { const [a,b] = this.at(id); return Math.hypot(a-x, b-y); }, speck = ok.filter(id => span(id) < (in_ ? 12 : 46) && d(id) < 26).sort((a,b) => d(a)-d(b))[0]; if (speck) return hit(speck); }
+    if (in_) return hit(in_);
     // forgiving: a near miss counts for the closest country in play, with more room around tiny ones
     let best = null, bd = 34; for (const id of ok) { const b = L.pts[id].b, room = Math.max(b[2]-b[0], b[3]-b[1])*k < 60 ? 34 : 16; for (const p of GEO[id].b) { const q = L.pr(p); if (!q) continue; const r = Math.hypot(q[0]*k+this.cam.x-x, q[1]*k+this.cam.y-y); if (r < bd && r < room) { bd = r; best = id; } } }
     return best ? hit(best) : false;

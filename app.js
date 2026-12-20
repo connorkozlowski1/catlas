@@ -4,7 +4,7 @@ const app = document.getElementById('app'), $ = (q, e = app) => e.querySelector(
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const art = n => `art/${n}.webp`;
 let FLAGS = [], live = [], token = 0;
-const flag = id => { const i = FLAGS.indexOf(id); return i < 0 ? '' : `<span class="flag" style="background-image:url(art/flags.webp);background-position:${(i%9)*12.5}% ${Math.floor(i/9)*100/7}%"></span>`; };
+const flag = id => { const i = FLAGS.indexOf(id); return i < 0 ? '' : `<span class="flag" style="background-image:url(art/flags.webp?v=3);background-position:${(i%9)*12.5}% ${Math.floor(i/9)*10}%"></span>`; };
 function screen(html) { live.forEach(v => v.off()); live = []; token++; app.innerHTML = html; scrollTo(0,0); return token; }
 const use = v => (live.push(v), v);
 const on = (sel, f, e) => $$(sel, e).forEach(b => b.addEventListener('click', ev => { snd('tap'); f(b, ev); }));
@@ -20,7 +20,7 @@ const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(na
 function home() {
   stamp();
   const t = table(), rank = myRank(), ahead = t[rank-2], m = metIn('world');
-  screen(`<div class="home"><div class="sky"><h1>Catlas</h1><p class="count">${m ? `${m} of ${ALL.length} countries met` : `${ALL.length} countries to meet`}</p><canvas id="earth" role="img" aria-label="Globe. Countries you have met are in color."></canvas><img class="cat" src="${art('sit')}" alt="A tuxedo cat sitting on top of the world"></div>
+  screen(`<div class="home"><div class="sky"><h1>Catlas</h1><p class="count">${m ? `${m} of ${ALL.length} places met` : `${ALL.length} places to meet`}</p><canvas id="earth" role="img" aria-label="Globe. Countries you have met are in color."></canvas><img class="cat" src="${art('sit')}" alt="A tuxedo cat sitting on top of the world"></div>
   <div class="dock"><div class="modes"><button class="btn green" id="learn">Learn<small>Meet new countries</small></button><button class="btn rose" id="chal">Challenge<small>${S.run ? 'Pick up where you left off' : 'Eight questions, nee clock'}</small></button><button class="btn wide" id="exp">Explore<small>Wander the map, nee questions</small></button></div>
   <button class="cup" id="cup"><img src="${art('paw')}" alt=""><span><b>${cupName(S.cup)}</b>${S.my && ahead ? `You’re ${ord(rank)}. ${num(ahead.p-S.my)} points behind ${ahead.n}.` : 'Seven cats to overtake. Play to climb.'}</span><u>See all</u></button>
   ${OWN && !ICON && IOS ? '<p class="keep"><b>Keep your progress.</b> Tap Share, then Add to Home Screen, and always play from the cat icon.</p>' : ''}<div class="foot"><button class="link" id="more">Sound and settings</button></div></div></div>`);
@@ -99,7 +99,7 @@ async function explore() {
     const low = y - ($('.wander .stage').clientHeight-70); if (low > 0) setTimeout(() => map.cv.isConnected && map.nudge(-low), 60); // the card must not cover what she tapped
   };
   map.set({r:'world', atlas:true, back:'Whole world', noRing:false, tap}); map.look([15,51], Math.min(16, 10*Math.sqrt(map.w/390)));
-  if (!Object.keys(PLACES).length) try { const p = await fetch('data/places.json').then(r => { if (!r.ok) throw Error('places'); return r.json(); }); PLACES = p; if (token === me) map.draw(); } catch (e) { console.error(e); }
+  if (!Object.keys(PLACES).length) try { const p = await fetch('data/places.json?v=3').then(r => { if (!r.ok) throw Error('places'); return r.json(); }); PLACES = p; if (token === me) map.draw(); } catch (e) { console.error(e); }
 }
 function visit(id) { // a country's photos and story, on top of the map so she comes back to the same spot
   const c = C[id], L = c.landmark; app.insertAdjacentHTML('beforeend', `<div class="over" role="dialog" aria-modal="true" aria-label="${esc(c.name)}">${frame(gallery(id)).replace('>Home<', '>Back to the map<')}</div>`);
@@ -143,7 +143,7 @@ function trip(r, ti) {
     screen(frame('<canvas id="map"></canvas>', pips(ids.length))); $('.play').classList.add('big'); on('#quit', home); const map = use(new MapView($('#map')));
     const turn = (msg = '') => {
       const id = todo[0]; map.set({r, fit:ids, paint, only:todo, labels:[...done.map(d => ({id:d, text:nm(d), pill:1})), ...around(r, ids).slice(0,10)], marks:{}, tap}, 900);
-      words(`${msg}<h2>${todo.length === ids.length && !miss ? 'Now put them on the map. ' : ''}Tap ${esc(the(id))}</h2>${miss ? `<p>${esc(C[id].where)}</p>` : '<p class="sub">It’s one of the colored countries.</p>'}`);
+      words(`${msg}<h2>${todo.length === ids.length && !miss ? 'Now put them on the map. ' : ''}Tap ${esc(the(id))}</h2>${miss ? `<p>${esc(C[id].where)}</p>` : '<p class="sub">It’s one of the colored ones.</p>'}`);
     };
     const tap = x => {
       const id = todo[0]; if (!id) return;
@@ -200,7 +200,7 @@ function ask(q, o) {
   }
   const sightImg = (x, alt) => `<figure><img src="photos/${C[x].landmark.file}" alt="${esc(alt)}"></figure>`;
   if (q.k === 'mark') {
-    const L = c.landmark, about = `${esc(L.what)} ${esc(L.fact)}`; draw(`<div class="photos">${sightImg(id, L.name)}</div>`); words(`<h2>This is ${esc(L.name)}. Which country is it in?</h2>`); acts(buttons(q.o));
+    const L = c.landmark, about = `${esc(L.what)} ${esc(L.fact)}`; draw(`<div class="photos">${sightImg(id, L.name)}</div>`); words(`<h2>This is ${esc(L.name)}. Which ${q.o.includes('630') ? 'place' : 'country'} is it in?</h2>`); acts(buttons(q.o));
     on('.acts .btn', b => {
       if (over || b.disabled) return; const x = b.dataset.x;
       if (x === id) { globeIn(); return end(tries ? 50 : 100, `${any(YES)} ${esc(The(id))}`, about); }
@@ -227,7 +227,7 @@ function ask(q, o) {
   }
   if (q.k === 'clue') {
     draw(`<div class="still"><img src="${art('think')}" alt="The cat is thinking of a country"></div>`); let n = 1;
-    const show = (msg = '') => words(`${msg}<h2>Which country am I?</h2><ol class="clues">${c.clues.slice(0,n).map(t => `<li>${esc(t)}</li>`).join('')}</ol>`);
+    const show = (msg = '') => words(`${msg}<h2>Which ${q.o.includes('630') ? 'place' : 'country'} am I?</h2><ol class="clues">${c.clues.slice(0,n).map(t => `<li>${esc(t)}</li>`).join('')}</ol>`);
     acts(buttons(q.o) + '<button class="link full" id="h">Show me another clue</button>', true); show();
     on('#h', b => { n++; if (n === 3) b.remove(); show(); });
     on('.acts .plain', b => {
@@ -339,7 +339,7 @@ function more() {
 // ---------- loading ----------
 (async () => {
   try {
-    const [geo, map, globe, cs] = await Promise.all(['geo','map','globe','countries'].map(f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw Error(f); return r.json(); })));
+    const [geo, map, globe, cs] = await Promise.all(['geo','map','globe','countries'].map(f => fetch(`data/${f}.json?v=3`).then(r => { if (!r.ok) throw Error(f); return r.json(); })));
     FLAGS = cs.map(c => c.id); cs.forEach(c => C[c.id] = c); setMapData(geo, map, globe);
     try { await Promise.race([document.fonts.load('700 20px Figtree'), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
     ['head','pleased','nee','think','paw'].forEach(n => img(art(n))); if (S.run && !S.run.qs?.every(q => q && C[q.id])) S.run = null;

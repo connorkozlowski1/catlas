@@ -79,7 +79,7 @@ figcaption{position:absolute;left:12px;right:12px;bottom:34px;width:fit-content;
 .nav{position:absolute;z-index:4;right:12px;bottom:34px;display:flex;gap:8px}.nav button{width:50px;height:50px;border-radius:50%;background:var(--paper);box-shadow:0 3px 0 rgba(63,45,40,.4);display:grid;place-items:center}
 .nav button::before{content:"";width:12px;height:12px;border:solid var(--ink);border-width:3.5px 3.5px 0 0;transform:translateX(-2px) rotate(45deg)}.nav button:first-child::before{transform:translateX(2px) rotate(225deg)}
 .pics{position:absolute;inset:66px 0 22px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;background:var(--paper)}.pics>div{position:relative}.pics .pick{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}.pics figure{position:absolute;inset:0}.pics .off img{opacity:.38}.pics .right{box-shadow:0 0 0 6px var(--green2);z-index:2}.pics :focus-visible{outline-offset:-6px}.pics figcaption{bottom:8px;left:8px;max-width:calc(100% - 16px);font-size:14.5px;padding:4px 9px;text-align:left}
-.name{display:flex;align-items:center;gap:13px}.flag{flex:none;width:54px;height:36px;border-radius:6px;box-shadow:0 0 0 1px rgba(63,45,40,.25);background-size:900% 800%}
+.name{display:flex;align-items:center;gap:13px}.flag{flex:none;width:54px;height:36px;border-radius:6px;box-shadow:0 0 0 1px rgba(63,45,40,.25);background-size:900% 1100%}
 .sub{color:var(--soft);font-weight:600}
 dl{margin:0;display:grid;gap:12px}dt{font:700 19px/1.2 Gabarito,sans-serif}dd{margin:2px 0 0}
 .nums{display:flex;flex-wrap:wrap;gap:10px 26px}.nums div{line-height:1.2}.nums b{display:block;font:700 23px/1.15 Gabarito,sans-serif}.nums span{font-size:16px;color:var(--soft);font-weight:600}
