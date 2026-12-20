@@ -4,7 +4,7 @@ const app = document.getElementById('app'), $ = (q, e = app) => e.querySelector(
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const art = n => `art/${n}.webp`;
 let FLAGS = [], live = [], token = 0;
-const flag = id => { const i = FLAGS.indexOf(id); return i < 0 ? '' : `<span class="flag" style="background-image:url(art/flags.webp?v=3);background-position:${(i%9)*12.5}% ${Math.floor(i/9)*10}%"></span>`; };
+const flag = id => { const i = FLAGS.indexOf(id); return i < 0 ? '' : `<span class="flag" style="background-image:url(art/flags.webp?v=4);background-position:${(i%9)*12.5}% ${Math.floor(i/9)*10}%"></span>`; };
 function screen(html) { live.forEach(v => v.off()); live = []; token++; app.innerHTML = html; scrollTo(0,0); return token; }
 const use = v => (live.push(v), v);
 const on = (sel, f, e) => $$(sel, e).forEach(b => b.addEventListener('click', ev => { snd('tap'); f(b, ev); }));
@@ -99,7 +99,7 @@ async function explore() {
     const low = y - ($('.wander .stage').clientHeight-70); if (low > 0) setTimeout(() => map.cv.isConnected && map.nudge(-low), 60); // the card must not cover what she tapped
   };
   map.set({r:'world', atlas:true, back:'Whole world', noRing:false, tap}); map.look([15,51], Math.min(16, 10*Math.sqrt(map.w/390)));
-  if (!Object.keys(PLACES).length) try { const p = await fetch('data/places.json?v=3').then(r => { if (!r.ok) throw Error('places'); return r.json(); }); PLACES = p; if (token === me) map.draw(); } catch (e) { console.error(e); }
+  if (!Object.keys(PLACES).length) try { const p = await fetch('data/places.json?v=4').then(r => { if (!r.ok) throw Error('places'); return r.json(); }); PLACES = p; if (token === me) map.draw(); } catch (e) { console.error(e); }
 }
 function visit(id) { // a country's photos and story, on top of the map so she comes back to the same spot
   const c = C[id], L = c.landmark; app.insertAdjacentHTML('beforeend', `<div class="over" role="dialog" aria-modal="true" aria-label="${esc(c.name)}">${frame(gallery(id)).replace('>Home<', '>Back to the map<')}</div>`);
@@ -339,7 +339,7 @@ function more() {
 // ---------- loading ----------
 (async () => {
   try {
-    const [geo, map, globe, cs] = await Promise.all(['geo','map','globe','countries'].map(f => fetch(`data/${f}.json?v=3`).then(r => { if (!r.ok) throw Error(f); return r.json(); })));
+    const [geo, map, globe, cs] = await Promise.all(['geo','map','globe','countries'].map(f => fetch(`data/${f}.json?v=4`).then(r => { if (!r.ok) throw Error(f); return r.json(); })));
     FLAGS = cs.map(c => c.id); cs.forEach(c => C[c.id] = c); setMapData(geo, map, globe);
     try { await Promise.race([document.fonts.load('700 20px Figtree'), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
     ['head','pleased','nee','think','paw'].forEach(n => img(art(n))); if (S.run && !S.run.qs?.every(q => q && C[q.id])) S.run = null;
