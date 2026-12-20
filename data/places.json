@@ -1,0 +1,817 @@
+{
+"004":[
+"",
+"Kabul",
+"High, dry mountains. The Taliban have run it since 2021, and girls may not go to school past sixth grade."
+],
+"008":[
+"",
+"Tirana",
+"Sunny beaches, and thousands of small concrete bunkers left from its communist days."
+],
+"024":[
+"",
+"Luanda",
+"A big oil producer on the Atlantic, where Portuguese is the main language."
+],
+"051":[
+"",
+"Yerevan",
+"The first country to make Christianity its official religion, around the year 301."
+],
+"040":[
+"",
+"Vienna",
+"The Alps, grand coffeehouses and waltzes. Mozart was born here, in Salzburg."
+],
+"031":[
+"",
+"Baku",
+"On the Caspian Sea. In places, natural gas seeps up and burns right out of the ground."
+],
+"056":[
+"",
+"Brussels",
+"Waffles, chocolate and fries. The north speaks Dutch and the south speaks French."
+],
+"084":[
+"",
+"Belmopan",
+"The only country in Central America where English is the official language."
+],
+"204":[
+"",
+"Porto-Novo",
+"The birthplace of Vodun, the religion that became voodoo in the Americas."
+],
+"064":[
+"",
+"Thimphu",
+"A small Himalayan kingdom that measures how happy its people are."
+],
+"070":[
+"",
+"Sarajevo",
+"Known for the old stone bridge at Mostar, rebuilt after the war of the 1990s."
+],
+"100":[
+"",
+"Sofia",
+"Its Rose Valley grows roses for a good share of the world's rose oil."
+],
+"854":[
+"",
+"Ouagadougou",
+"Its capital hosts one of Africa's biggest film festivals."
+],
+"108":[
+"",
+"Gitega",
+"Small, green and hilly, and famous for its royal drummers."
+],
+"116":[
+"",
+"Phnom Penh",
+"Home of Angkor Wat, the largest religious monument in the world."
+],
+"120":[
+"",
+"Yaoundé",
+"French and English are both official, along with more than 200 local languages."
+],
+"140":[
+"",
+"Bangui",
+"Thick forest in the south is home to gorillas and forest elephants."
+],
+"148":[
+"",
+"N’Djamena",
+"Named for Lake Chad, which is far smaller now than it was in the 1960s."
+],
+"191":[
+"",
+"Zagreb",
+"More than a thousand islands, and the walled seaside city of Dubrovnik."
+],
+"208":[
+"",
+"Copenhagen",
+"The home of Lego, and of city streets full of bicycles."
+],
+"214":[
+"",
+"Santo Domingo",
+"Shares an island with Haiti. Merengue and many baseball stars come from here."
+],
+"222":[
+"",
+"San Salvador",
+"The smallest country in Central America, and the home of stuffed corn cakes called pupusas."
+],
+"226":[
+"",
+"Ciudad de la Paz",
+"One of the only places in Africa where Spanish is an official language. It moved its capital off the island city of Malabo in 2026."
+],
+"232":[
+"",
+"Asmara",
+"On the Red Sea. Its capital is full of Italian buildings from the 1930s."
+],
+"233":[
+"",
+"Tallinn",
+"A little country that lives online. People vote, pay taxes and sign papers on the web."
+],
+"748":[
+"",
+"Mbabane",
+"A small kingdom where the king still holds nearly all the power. It used to be called Swaziland."
+],
+"266":[
+"",
+"Libreville",
+"Mostly rainforest, with elephants that sometimes stroll on the beach."
+],
+"268":[
+"",
+"Tbilisi",
+"People here have been making wine for about 8,000 years."
+],
+"324":[
+"",
+"Conakry",
+"Holds some of the world's largest deposits of the ore used to make aluminum."
+],
+"624":[
+"",
+"Bissau",
+"Dozens of islands sit off its coast. Cashews are the main crop."
+],
+"328":[
+"",
+"Georgetown",
+"The only country in South America where English is the official language."
+],
+"332":[
+"",
+"Port-au-Prince",
+"Won its freedom in 1804, when enslaved people rose up and beat France. Gangs have taken over much of the capital in recent years."
+],
+"340":[
+"",
+"Tegucigalpa",
+"The Maya ruins of Copán are here, and coral reefs lie off its islands."
+],
+"348":[
+"",
+"Budapest",
+"The Danube runs through the middle of its capital, which is famous for hot mineral baths."
+],
+"352":[
+"",
+"Reykjavik",
+"Volcanoes, glaciers and hot springs. Most homes are heated with hot water from under the ground."
+],
+"368":[
+"",
+"Baghdad",
+"The land between the Tigris and Euphrates rivers, where some of the first cities were built."
+],
+"376":[
+"",
+"Jerusalem",
+"Holy to Jews, Christians and Muslims. Israel calls Jerusalem its capital, but most countries keep their embassies in Tel Aviv."
+],
+"400":[
+"",
+"Amman",
+"Home of Petra, an ancient city carved into rose-colored rock."
+],
+"398":[
+"",
+"Astana",
+"The largest country with nee ocean coast. Apples first grew wild in its mountains."
+],
+"414":[
+"",
+"Kuwait City",
+"Small, rich in oil, and one of the hottest places on Earth in summer."
+],
+"417":[
+"",
+"Bishkek",
+"Almost all mountains. Some families still spend summers in round tents called yurts."
+],
+"418":[
+"",
+"Vientiane",
+"The Mekong River runs along much of its western edge. Sticky rice comes with most meals."
+],
+"428":[
+"",
+"Riga",
+"Every five years, thousands of singers gather here for a giant song festival."
+],
+"422":[
+"",
+"Beirut",
+"Famous for its food, from hummus to tabbouleh, and for the cedar tree on its flag."
+],
+"426":[
+"",
+"Maseru",
+"A mountain kingdom completely surrounded by South Africa."
+],
+"430":[
+"",
+"Monrovia",
+"Founded by freed Black Americans. Its capital is named after President James Monroe."
+],
+"434":[
+"",
+"Tripoli",
+"Nearly all desert. Most people live along the Mediterranean coast."
+],
+"442":[
+"",
+"Luxembourg City",
+"Small and wealthy. Buses, trams and trains are free for everyone."
+],
+"454":[
+"",
+"Lilongwe",
+"Long, clear Lake Malawi has more kinds of fish than any other lake."
+],
+"458":[
+"",
+"Kuala Lumpur",
+"The twin Petronas Towers, steamy rainforest, and wild orangutans on the island of Borneo."
+],
+"466":[
+"",
+"Bamako",
+"Timbuktu is a real place, and it is here, on the edge of the Sahara."
+],
+"478":[
+"",
+"Nouakchott",
+"Mostly Sahara. Its iron-ore trains are among the longest in the world."
+],
+"498":[
+"",
+"Chișinău",
+"Wine country, with cellars that run for miles underground."
+],
+"499":[
+"",
+"Podgorica",
+"The name means Black Mountain. Steep peaks drop to the deep blue Bay of Kotor."
+],
+"508":[
+"",
+"Maputo",
+"A long coast on the Indian Ocean. Portuguese is the official language."
+],
+"104":[
+"",
+"Naypyidaw",
+"Once called Burma. Thousands of old temples stand at Bagan. A civil war has gone on since 2021."
+],
+"516":[
+"",
+"Windhoek",
+"Giant orange sand dunes stretch toward the Atlantic Ocean."
+],
+"558":[
+"",
+"Managua",
+"Volcanoes, and the biggest lake in Central America."
+],
+"562":[
+"",
+"Niamey",
+"Mostly Sahara. It is named for the Niger River, which crosses its southwest corner."
+],
+"408":[
+"",
+"Pyongyang",
+"One of the most closed countries on Earth. Few people may leave, and few visitors get in."
+],
+"807":[
+"",
+"Skopje",
+"Lake Ohrid is one of the oldest lakes in Europe. Mother Teresa was born in Skopje."
+],
+"512":[
+"",
+"Muscat",
+"Old forts, mountains and desert. Frankincense has been traded from here for thousands of years."
+],
+"600":[
+"",
+"Asunción",
+"Most people speak Guaraní, an Indigenous language, as well as Spanish."
+],
+"634":[
+"",
+"Doha",
+"Small, and rich from natural gas. It hosted soccer's World Cup in 2022."
+],
+"178":[
+"",
+"Brazzaville",
+"Its capital looks straight across the Congo River at Kinshasa, capital of the other Congo."
+],
+"688":[
+"",
+"Belgrade",
+"Its capital sits where the Danube and Sava rivers meet. Tennis star Novak Djokovic is from here."
+],
+"694":[
+"",
+"Freetown",
+"Its capital was founded as a home for people freed from slavery."
+],
+"703":[
+"",
+"Bratislava",
+"Castles, mountains, and a capital city right beside the Austrian border."
+],
+"705":[
+"",
+"Ljubljana",
+"Lake Bled, with a church on its little island. More than half the country is forest."
+],
+"090":[
+"",
+"Honiara",
+"Hundreds of islands. The World War II battle of Guadalcanal was fought here."
+],
+"706":[
+"",
+"Mogadishu",
+"A very long coastline on the Indian Ocean. Families have herded camels here for centuries."
+],
+"728":[
+"",
+"Juba",
+"One of the world's newest countries. It split from Sudan in 2011."
+],
+"144":[
+"",
+"Sri Jayawardenepura Kotte",
+"An island of tea hills and wild elephants. The biggest city is Colombo, right beside the capital."
+],
+"729":[
+"",
+"Khartoum",
+"It has more pyramids than Egypt. A civil war that began in 2023 has driven millions from home."
+],
+"740":[
+"",
+"Paramaribo",
+"The smallest country in South America. Dutch is the official language."
+],
+"760":[
+"",
+"Damascus",
+"Its capital is one of the oldest cities in the world. The country is recovering from a long civil war."
+],
+"158":[
+"",
+"Taipei",
+"Makes most of the world's most advanced computer chips. It governs itself, though China claims it."
+],
+"762":[
+"",
+"Dushanbe",
+"More than nine-tenths of it is mountains."
+],
+"768":[
+"",
+"Lomé",
+"Long and skinny, and only about 35 miles wide at the coast."
+],
+"795":[
+"",
+"Ashgabat",
+"Mostly desert. A gas-filled crater in the sand has been burning for decades."
+],
+"800":[
+"",
+"Kampala",
+"Home to about half of the world's mountain gorillas."
+],
+"860":[
+"",
+"Tashkent",
+"Samarkand, with its blue-tiled domes, was a great stop on the Silk Road."
+],
+"548":[
+"",
+"Port Vila",
+"About 80 islands in the South Pacific, some with active volcanoes."
+],
+"862":[
+"",
+"Caracas",
+"Angel Falls, the tallest waterfall in the world, is here. Millions of people have left in the past ten years or so."
+],
+"887":[
+"",
+"Sana’a",
+"Tall old tower houses line its ancient cities. Years of war have left many people hungry."
+],
+"894":[
+"",
+"Lusaka",
+"Shares the giant Victoria Falls with Zimbabwe."
+],
+"716":[
+"",
+"Harare",
+"Shares the giant Victoria Falls with Zambia. It is named for an old stone city, Great Zimbabwe."
+],
+"336":[
+"Vatican City",
+"Vatican City",
+"The smallest country in the world, entirely inside Rome. The pope lives here."
+],
+"583":[
+"Micronesia",
+"Palikir",
+"Hundreds of small islands spread across the western Pacific."
+],
+"584":[
+"Marshall Islands",
+"Majuro",
+"Low coral islands in the Pacific. The United States tested atomic bombs here after World War II."
+],
+"626":[
+"Timor-Leste",
+"Dili",
+"Half of an island north of Australia. It became independent in 2002."
+],
+"702":[
+"Singapore",
+"Singapore",
+"One spotless, crowded city that is also a whole country."
+],
+"690":[
+"Seychelles",
+"Victoria",
+"Islands in the Indian Ocean with giant tortoises and smooth granite boulders."
+],
+"678":[
+"São Tomé and Príncipe",
+"São Tomé",
+"Two small islands that were once a top grower of cocoa."
+],
+"674":[
+"San Marino",
+"San Marino",
+"A tiny hilltop country completely surrounded by Italy."
+],
+"882":[
+"Samoa",
+"Apia",
+"Green volcanic islands in the South Pacific."
+],
+"670":[
+"Saint Vincent and the Grenadines",
+"Kingstown",
+"A chain of small Caribbean islands."
+],
+"662":[
+"Saint Lucia",
+"Castries",
+"A Caribbean island known for two steep green peaks called the Pitons."
+],
+"659":[
+"Saint Kitts and Nevis",
+"Basseterre",
+"Two islands that make up the smallest country in the Americas."
+],
+"585":[
+"Palau",
+"Ngerulmud",
+"Pacific islands famous for coral reefs and a lake full of harmless jellyfish."
+],
+"520":[
+"Nauru",
+"Yaren",
+"One small Pacific island, and one of the smallest countries in the world."
+],
+"480":[
+"Mauritius",
+"Port Louis",
+"An Indian Ocean island. It was the only home of the dodo."
+],
+"470":[
+"Malta",
+"Valletta",
+"Sunny islands south of Italy, with stone temples older than the pyramids."
+],
+"462":[
+"Maldives",
+"Malé",
+"The lowest country in the world. Most of its islands sit only a few feet above the sea."
+],
+"438":[
+"Liechtenstein",
+"Vaduz",
+"A tiny country in the Alps, between Switzerland and Austria."
+],
+"492":[
+"Monaco",
+"Monaco",
+"A tiny, wealthy spot on the French Riviera. Grace Kelly became its princess."
+],
+"296":[
+"Kiribati",
+"Tarawa",
+"Low coral islands spread over a huge stretch of the Pacific. The name is said KEE-ree-bahss."
+],
+"308":[
+"Grenada",
+"St. George’s",
+"A Caribbean island known for nutmeg. There is one on its flag."
+],
+"270":[
+"Gambia",
+"Banjul",
+"The smallest country on the African mainland. It hugs both banks of one river."
+],
+"212":[
+"Dominica",
+"Roseau",
+"A mountainous Caribbean island of rainforest and hot springs. It is nee the Dominican Republic."
+],
+"262":[
+"Djibouti",
+"Djibouti",
+"A small, very hot country where the Red Sea meets the Gulf of Aden."
+],
+"304":[
+"Greenland",
+"Nuuk",
+"The largest island in the world, mostly under ice. It governs itself but is part of Denmark's kingdom."
+],
+"196":[
+"Cyprus",
+"Nicosia",
+"A Mediterranean island. It has been divided since 1974, with Turkish troops in the north."
+],
+"174":[
+"Comoros",
+"Moroni",
+"Volcanic islands between Africa and Madagascar."
+],
+"132":[
+"Cabo Verde",
+"Praia",
+"Dry, windy islands off the coast of West Africa, known for soulful music."
+],
+"096":[
+"Brunei",
+"Bandar Seri Begawan",
+"A small, oil-rich country ruled by a sultan, on the island of Borneo."
+],
+"052":[
+"Barbados",
+"Bridgetown",
+"A Caribbean island, and the birthplace of Rihanna."
+],
+"048":[
+"Bahrain",
+"Manama",
+"A small island country in the Persian Gulf, joined to Saudi Arabia by a long bridge."
+],
+"044":[
+"Bahamas",
+"Nassau",
+"Hundreds of islands with clear, shallow water, close to Florida."
+],
+"028":[
+"Antigua and Barbuda",
+"St. John’s",
+"Two Caribbean islands that claim a beach for every day of the year."
+],
+"020":[
+"Andorra",
+"Andorra la Vella",
+"A tiny country high in the mountains between France and Spain."
+],
+"780":[
+"Trinidad and Tobago",
+"Port of Spain",
+"The steel drum was invented here."
+],
+"776":[
+"Tonga",
+"Nuku’alofa",
+"The last kingdom in the Pacific, where humpback whales come to have their calves."
+],
+"275":[
+"Palestine",
+"",
+"The West Bank and the Gaza Strip. Much of it is under Israeli control, and war has destroyed a great deal of Gaza. Its government sits in Ramallah."
+],
+"732":[
+"Western Sahara",
+"",
+"A desert land in dispute. Morocco runs most of it, and many people there want independence."
+],
+"xk":[
+"Kosovo",
+"Pristina",
+"It declared independence from Serbia in 2008. Many countries recognize it, and some do nee."
+],
+"630":[
+"Puerto Rico",
+"San Juan",
+"Part of the United States. People born here are American citizens."
+],
+"850":[
+"U.S. Virgin Islands",
+"Charlotte Amalie",
+"Part of the United States, in the Caribbean."
+],
+"316":[
+"Guam",
+"Hagåtña",
+"Part of the United States, far out in the western Pacific."
+],
+"016":[
+"American Samoa",
+"Pago Pago",
+"Part of the United States, in the South Pacific."
+],
+"580":[
+"Northern Mariana Islands",
+"Saipan",
+"Part of the United States, just north of Guam."
+],
+"060":[
+"Bermuda",
+"Hamilton",
+"A British territory in the Atlantic, with pink-tinted beaches."
+],
+"238":[
+"Falkland Islands",
+"Stanley",
+"A British territory with far more sheep and penguins than people. Argentina also claims it."
+],
+"136":[
+"Cayman Islands",
+"George Town",
+"A British territory in the Caribbean, known for banks and diving."
+],
+"092":[
+"British Virgin Islands",
+"Road Town",
+"A British territory, popular with sailors."
+],
+"796":[
+"Turks and Caicos Islands",
+"Cockburn Town",
+"A British territory with long white beaches."
+],
+"660":[
+"Anguilla",
+"The Valley",
+"A small British territory in the Caribbean."
+],
+"500":[
+"Montserrat",
+"",
+"A small British island. A volcano buried its capital in the 1990s."
+],
+"654":[
+"Saint Helena",
+"Jamestown",
+"A lonely British island in the South Atlantic. Napoleon was sent here and died here."
+],
+"612":[
+"Pitcairn Islands",
+"Adamstown",
+"A British territory with only a few dozen people. Many descend from the mutineers of the ship Bounty."
+],
+"239":[
+"South Georgia",
+"",
+"A cold British territory near Antarctica, home to huge crowds of king penguins."
+],
+"086":[
+"British Indian Ocean Territory",
+"",
+"Small islands with a large American and British military base."
+],
+"832":[
+"Jersey",
+"Saint Helier",
+"An island near France that belongs to the British Crown."
+],
+"831":[
+"Guernsey",
+"Saint Peter Port",
+"An island near France that belongs to the British Crown."
+],
+"833":[
+"Isle of Man",
+"Douglas",
+"An island between Britain and Ireland, home of the tailless Manx cat."
+],
+"570":[
+"Niue",
+"Alofi",
+"One coral island that runs itself, with help from New Zealand."
+],
+"184":[
+"Cook Islands",
+"Avarua",
+"Islands that run themselves, with help from New Zealand."
+],
+"533":[
+"Aruba",
+"Oranjestad",
+"A sunny Caribbean island in the Kingdom of the Netherlands."
+],
+"531":[
+"Curaçao",
+"Willemstad",
+"A Caribbean island in the Kingdom of the Netherlands, with candy-colored waterfront houses."
+],
+"534":[
+"Sint Maarten",
+"Philipsburg",
+"The Dutch half of an island shared with France."
+],
+"663":[
+"Saint Martin",
+"Marigot",
+"The French half of an island shared with the Dutch."
+],
+"652":[
+"Saint Barthélemy",
+"Gustavia",
+"A small French island in the Caribbean, often called St. Barts."
+],
+"666":[
+"Saint Pierre and Miquelon",
+"Saint-Pierre",
+"A little piece of France just off the coast of Canada."
+],
+"876":[
+"Wallis and Futuna",
+"Mata-Utu",
+"Small French islands in the South Pacific."
+],
+"258":[
+"French Polynesia",
+"Papeete",
+"French islands in the South Pacific. Tahiti is one of them."
+],
+"540":[
+"New Caledonia",
+"Nouméa",
+"A French territory in the Pacific with a giant lagoon."
+],
+"260":[
+"French Southern Lands",
+"",
+"Remote, windy French islands with scientists and seabirds, and nee towns."
+],
+"248":[
+"Åland",
+"Mariehamn",
+"Islands that belong to Finland, where people speak Swedish."
+],
+"234":[
+"Faroe Islands",
+"Tórshavn",
+"Green, windy islands in the North Atlantic, part of Denmark's kingdom."
+],
+"344":[
+"Hong Kong",
+"",
+"A packed city of skyscrapers. Britain handed it back to China in 1997."
+],
+"446":[
+"Macao",
+"",
+"A Chinese city known for casinos. Portugal ran it until 1999."
+],
+"334":[
+"Heard Island",
+"",
+"An empty, icy Australian island with a volcano."
+],
+"574":[
+"Norfolk Island",
+"Kingston",
+"A small Australian island in the Pacific, known for its tall pines."
+]
+}

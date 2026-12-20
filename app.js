@@ -21,12 +21,12 @@ function home() {
   stamp();
   const t = table(), rank = myRank(), ahead = t[rank-2], m = metIn('world');
   screen(`<div class="home"><div class="sky"><h1>Catlas</h1><p class="count">${m ? `${m} of ${ALL.length} countries met` : `${ALL.length} countries to meet`}</p><canvas id="earth" role="img" aria-label="Globe. Countries you have met are in color."></canvas><img class="cat" src="${art('sit')}" alt="A tuxedo cat sitting on top of the world"></div>
-  <div class="dock"><div class="modes"><button class="btn green" id="learn">Learn<small>Meet new countries</small></button><button class="btn rose" id="chal">Challenge<small>${S.run ? 'Pick up where you left off' : 'Eight questions, nee clock'}</small></button></div>
+  <div class="dock"><div class="modes"><button class="btn green" id="learn">Learn<small>Meet new countries</small></button><button class="btn rose" id="chal">Challenge<small>${S.run ? 'Pick up where you left off' : 'Eight questions, nee clock'}</small></button><button class="btn wide" id="exp">Explore<small>Wander the map, nee questions</small></button></div>
   <button class="cup" id="cup"><img src="${art('paw')}" alt=""><span><b>${cupName(S.cup)}</b>${S.my && ahead ? `You’re ${ord(rank)}. ${num(ahead.p-S.my)} points behind ${ahead.n}.` : 'Seven cats to overtake. Play to climb.'}</span><u>See all</u></button>
   ${OWN && !ICON && IOS ? '<p class="keep"><b>Keep your progress.</b> Tap Share, then Add to Home Screen, and always play from the cat icon.</p>' : ''}<div class="foot"><button class="link" id="more">Sound and settings</button></div></div></div>`);
   const paint = {}; ALL.forEach(id => { if (S.met[id]) paint[id] = col(id); });
   use(new Globe($('#earth'), {paint, pad:4, rot:[-20,-22]})).turnable().spin();
-  on('#learn', () => regions('learn')); on('#chal', () => S.run ? resume() : regions('chal')); on('#cup', standings); on('#more', more);
+  on('#learn', () => regions('learn')); on('#chal', () => S.run ? resume() : regions('chal')); on('#cup', standings); on('#more', more); on('#exp', explore);
 }
 
 // ---------- choosing a region ----------
@@ -85,6 +85,29 @@ function wireGallery() {
   on('.nav button', b => { const n = p.children.length, i = Math.round(p.scrollLeft/p.clientWidth), j = (i + (b === back ? n-1 : 1)) % n; p.scrollTo({left:j*p.clientWidth, behavior: still ? 'auto' : 'smooth'}); });
 }
 
+// ---------- explore: the whole map, names and all, with nothing to answer ----------
+const portrait = c => `<h2>${esc(c.name)} today</h2><p>${esc(c.today)}</p><dl>${c.facts.map(f => `<div><dt>${esc(f.t)}</dt><dd>${esc(f.x)}</dd></div>`).join('')}</dl><div class="myth"><div class="a"><b>You might think</b>${esc(c.myth.think)}</div><div class="b"><b>Actually</b>${esc(c.myth.real)}</div></div>`;
+const hello = c => `<p class="sub">Hello is “${esc(c.hello.w)}”${c.hello.say && c.hello.say.toLowerCase() !== c.hello.w.toLowerCase() ? `, said ${esc(c.hello.say)}` : ''}.</p>`;
+async function explore() {
+  const me = screen('<div class="wander"><div class="stage"><canvas id="map"></canvas><div class="bar"><button class="back" id="b">Home</button></div></div><section class="place" aria-live="polite"><p class="sub">Tap any country to learn its name and capital. Drag or pinch to travel.</p></section></div>');
+  on('#b', home); const map = use(new MapView($('#map'))), box = $('.place');
+  const tap = (id, x, y) => {
+    snd('tap'); const c = C[id], p = PLACES[id] || [], town = c ? c.capital : p[1], text = c ? c.where : p[2];
+    map.set({paint:{[id]:tone(id)}, labels:[{id, text:called(id), pill:1, big:1, dark:1}]});
+    box.innerHTML = `<div class="name">${flag(id)}<h2>${esc(called(id))}</h2></div>${town ? `<p class="town">Capital: <b>${esc(town)}</b>${c ? `<span>${people(c.pop)} people</span>` : ''}</p>` : ''}${text ? `<p>${esc(text)}</p>` : ''}${c ? '<button class="btn green" id="in">Photos and daily life</button>' : ''}`;
+    box.scrollTop = 0; if (c) on('#in', () => visit(id));
+    const low = y - ($('.wander .stage').clientHeight-70); if (low > 0) setTimeout(() => map.cv.isConnected && map.nudge(-low), 60); // the card must not cover what she tapped
+  };
+  map.set({r:'world', atlas:true, back:'Whole world', noRing:false, tap}); map.look([15,51], Math.min(16, 10*Math.sqrt(map.w/390)));
+  if (!Object.keys(PLACES).length) try { const p = await fetch('data/places.json').then(r => { if (!r.ok) throw Error('places'); return r.json(); }); PLACES = p; if (token === me) map.draw(); } catch (e) { console.error(e); }
+}
+function visit(id) { // a country's photos and story, on top of the map so she comes back to the same spot
+  const c = C[id], L = c.landmark; app.insertAdjacentHTML('beforeend', `<div class="over" role="dialog" aria-modal="true" aria-label="${esc(c.name)}">${frame(gallery(id)).replace('>Home<', '>Back to the map<')}</div>`);
+  const el = app.lastElementChild; if (L) $('.photos', el).insertAdjacentHTML('beforeend', `<figure><img src="photos/${L.file}" alt="${esc(L.cap)}"><figcaption>${esc(cap(L.name))}, ${esc(L.city)}</figcaption></figure>`);
+  wireGallery(); wireFull(); words(`${portrait(c)}${L ? `<div class="myth"><div class="b"><b>${esc(cap(L.name))}</b>${esc(L.what)} ${esc(L.fact)}</div></div>` : ''}${hello(c)}`);
+  on('#quit', () => { el.remove(); $('#in')?.focus({preventScroll:true}); }); $('#quit').focus({preventScroll:true});
+}
+
 // ---------- learn ----------
 function trip(r, ti) {
   const ids = TRIPS[r][ti][1].filter(id => C[id]); let k = Math.max(0, ids.findIndex(id => !S.met[id])), pts = 0, prev = k > 0 ? ids[k-1] : r === 'namerica' ? '076' : '840';
@@ -103,7 +126,7 @@ function trip(r, ti) {
   };
   const look = () => {
     const id = ids[k], c = C[id]; screen(frame(gallery(id), pips(k))); wireGallery(); wireFull(); on('#quit', home);
-    words(`<h2>${esc(c.name)} today</h2><p>${esc(c.today)}</p><dl>${c.facts.map(f => `<div><dt>${esc(f.t)}</dt><dd>${esc(f.x)}</dd></div>`).join('')}</dl><div class="myth"><div class="a"><b>You might think</b>${esc(c.myth.think)}</div><div class="b"><b>Actually</b>${esc(c.myth.real)}</div></div><p class="sub">Hello is “${esc(c.hello.w)}”${c.hello.say && c.hello.say.toLowerCase() !== c.hello.w.toLowerCase() ? `, said ${esc(c.hello.say)}` : ''}.</p>`);
+    words(portrait(c) + hello(c));
     acts(`<button class="btn green" id="go">${c.landmark ? 'One famous sight' : 'Quick question'}</button>`); on('#go', c.landmark ? sight : check);
   };
   const sight = () => {

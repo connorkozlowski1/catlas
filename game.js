@@ -11,6 +11,8 @@ const ORDER = ['europe','asia','africa','namerica','samerica','oceania'];
 const ALL = ORDER.flatMap(r => TRIPS[r].flatMap(t => t[1]));
 const pool = r => r === 'world' ? ALL : TRIPS[r].flatMap(t => t[1]);
 let C = {}; // written content per country id
+let PLACES = {}; // for Explore: a name, capital and line for everywhere without written content
+const called = id => GEO[id] ? nm(id) : PLACES[id]?.[0];
 const nm = id => C[id]?.name || GEO[id].n;
 const THE = new Set(['784','826','840','528','608','140','214','178','090']);
 const the = id => (THE.has(id) ? 'the ' : '') + nm(id), The = id => (THE.has(id) ? 'The ' : '') + nm(id);
